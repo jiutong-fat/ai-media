@@ -1,0 +1,2 @@
+# 去水印 inpaint：Big LaMa（首次运行会下载权重）
+simple-lama-inpainting>=0.1.0
