@@ -1,9 +1,0 @@
-{
-    "has_gpu": false,
-    "is_nvidia": false,
-    "cuda_available": false,
-    "gpu_name": null,
-    "vram": 0,
-    "cpu_threads": 20,
-    "memory": 31.84
-}

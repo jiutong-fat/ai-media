@@ -1,5 +1,18 @@
 import sys
 
+
+def _configure_stdio_utf8() -> None:
+    """Windows 下尽量用 UTF-8 + 显式换行，减轻 OCR 日志与控制台编码混用导致的粘行、乱码。"""
+    if hasattr(sys.stderr, "reconfigure"):
+        try:
+            sys.stderr.reconfigure(encoding="utf-8", errors="replace", newline="\n")
+            sys.stdout.reconfigure(encoding="utf-8", errors="replace", newline="\n")
+        except (OSError, ValueError, TypeError):
+            pass
+
+
+_configure_stdio_utf8()
+
 from fastapi import FastAPI
 import uvicorn
 from image.watermark import watermark
